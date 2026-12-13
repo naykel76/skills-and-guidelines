@@ -1,5 +1,9 @@
 # Components
 
+Before using or changing a package component, check its owning library's status
+and documentation, including JTB where relevant. Establish what is unfinished
+before deciding which layer needs changing.
+
 ## Default + Base + Variant Structure
 
 Component families should follow a default/base/variant pattern where it fits.

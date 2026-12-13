@@ -12,9 +12,10 @@ Use when the page is about one component.
 ### Structure
 
 1. Shared title and lead
-2. `## Basic Usage` — minimum working example
-3. `## Properties` — when the component exposes a clear API
-4. Additional `##` sections as needed
+2. `## Introduction` — optional context or prerequisites before the first example
+3. `## Basic Usage` — minimum working example
+4. `## Properties` — when the component exposes a clear API
+5. Additional `##` sections as needed
 
 ### Rules
 

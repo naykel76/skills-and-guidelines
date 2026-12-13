@@ -59,7 +59,10 @@ description: >-
   they are causing risk.
 - If something looks suspicious but may be intentional, present it as a question
   or assumption, not a defect.
-- Do not turn preference differences into findings.
+- Do not turn preferences or intentional flexibility into defects solely because
+  a developer could misuse them. Establish a violated requirement or concrete
+  failure under supported use; otherwise raise a design question without
+  recommending a repair.
 - Do not flag missing abstraction, config-driven behavior, or refactors unless
   there is a concrete maintenance, correctness, or reuse problem.
 - Do not flag missing null guards or defensive checks on internal methods when
@@ -150,6 +153,10 @@ shared working convention across packages, not a requirement to complete every
 package capability before use.
 
 - Establish the required behaviour and relevant reference example.
+- For integrations, read the relevant status and documentation in each owning
+  library before recommending a repair. Trace the behaviour across libraries
+  and the application; distinguish unfinished work from confirmed defects and
+  identify which layer owns the next change.
 - Check the maintained source, application overrides, directly related pieces,
   documentation, and existing status entries.
 - Separate issues blocking the current use from review work that can wait.
@@ -168,8 +175,12 @@ package capability before use.
 
 ## Output
 
-Report findings in chat by default. Save only when the user requests or confirms
-it. If a report would be useful, ask whether to save it after presenting findings.
+For an explicitly requested dedicated review or audit, save the report and return
+its path with a concise summary. A full or comprehensive review is a dedicated
+review even when the user does not explicitly ask for a file.
+
+Routine checks during development or documentation work do not create reports
+unless requested. If the intent is unclear, ask whether to save a report.
 
 Save authorised reports in the application root. When continuing the same
 review, prefer updating its report over creating another for each step.

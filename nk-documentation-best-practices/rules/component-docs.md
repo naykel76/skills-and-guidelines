@@ -12,7 +12,8 @@ Use when the page is about one component.
 ### Structure
 
 1. Shared title and lead
-2. `## Introduction` — optional context or prerequisites before the first example
+2. `## Introduction` — rare. Only when the first example cannot be followed
+   without substantial context. A single prerequisite goes in Basic Usage.
 3. `## Basic Usage` — minimum working example
 4. `## Properties` — when the component exposes a clear API
 5. Additional `##` sections as needed

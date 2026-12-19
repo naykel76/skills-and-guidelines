@@ -16,21 +16,36 @@ The following rules apply to published documentation.
 
 ## Common Rules
 
-- **One doc, one job.** If a page explains the mental model AND lists all
-  properties AND shows a quickstart, split it.
+- **One doc, one job.** Keep each page focused on a single subject and purpose.
+  Usage examples, properties and behaviour belong together when they explain
+  the same component. Move independent concepts, detailed walkthroughs and
+  unrelated reference material to separate pages and link to them.
 - **Code-first.** Add prose only when behaviour is non-obvious or context is
   needed.
+- **Say it once.** Do not repeat a point in another section or page. Link to it
+  instead.
+- **Only what the rules call for.** Do not add sections, claims or examples
+  that these rules do not call for.
+- **Check the source.** Before stating how anything works, open the code it
+  describes. For a package, that includes its views, its service provider and
+  its `stubs/` folder. Do not state anything you have not opened.
 
 ## Document Structure
 
 - Every doc starts with a title and a short lead.
 - Write the lead as `<p class="lead">...</p>`.
 - The lead should say what the page covers and what the reader gets from it.
-- Keep it concrete and free of filler.
-- Add an optional Introduction before Basic Usage when readers need context or
-  prerequisites to understand the first example. Introduce required files and
-  link to supporting documentation before using them. Omit the section when
-  the lead provides enough context; do not repeat the lead or usage steps.
+- State the purpose in general terms. Do not list parts, steps or examples in
+  the lead. Keep it free of filler.
+- Most docs have no Introduction. Leave it out by default.
+- Add an Introduction before Basic Usage only when the reader cannot follow the
+  first example without context the lead cannot carry, such as why the feature
+  exists, how it relates to other parts of the system, or which files are
+  involved. It must have real substance.
+- A single prerequisite, such as one file name or one setup line, is not an
+  Introduction. Put it as the first line of Basic Usage.
+- Introduce required files and link to supporting documentation before using
+  them. Do not repeat the lead or the usage steps.
 
 ## Nav Management
 

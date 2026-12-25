@@ -2,13 +2,14 @@
 
 ## Rules
 
-- Read the resource config before building.
-- Always include sort — add the `Sortable` trait and `applySorting()` to the query.
-- Only add features beyond the base structure if explicitly requested.
-- Build the table columns from `index.columns` in config — do not infer columns from the model.
-- Read `index.buttons` from config and render each button in the table row actions cell using the button components defined in `rules/resource-config.md` — every button in config must appear in the blade, no more, no less.
+- Render the configured `index.columns` in order.
+- Render the actions in `index.buttons` using the button mappings in the
+  [resource config rules](resource-config.md). Omit the actions column when
+  there are no row actions.
 
 ## Base structure
+
+The optional query override shows where to customize the index query.
 
 ```php +code
 use App\Models\Model;
@@ -27,12 +28,17 @@ new class extends BaseIndex
     {
         return $query;
     }
-}
+};
 ```
 
 ## Sort
 
-Add the `Sortable` trait when sorting is required.
+Add the `Sortable` trait and call `applySorting()` when a default sort or
+clickable sorting is requested.
+
+For a default sort, set `index.sortColumn` in the resource config. Set
+`index.sortDirection` if a direction is specified. GoTime defaults to
+ascending.
 
 ```php +code
 use Naykel\Gotime\Traits\Sortable;
@@ -46,6 +52,12 @@ new class extends BaseIndex
         return $this->applySorting($query);
     }
 }
+```
+
+Add clickable headers only for the columns explicitly selected for sorting.
+
+```html +code-blade
+<x-gt-table.th wire:click="sortBy('column')" sortable :direction="$this->getSortDirection('column')"> Column </x-gt-table.th>
 ```
 
 ## Search
@@ -105,7 +117,7 @@ new class extends BaseIndex
                 </tr>
             @empty
                 <tr>
-                    <td class="tac pxy" colspan="10">No records found...</td>
+                    <td class="tac pxy" colspan="2">No records found...</td>
                 </tr>
             @endforelse
         </x-slot:tbody>

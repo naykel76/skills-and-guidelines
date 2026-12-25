@@ -2,12 +2,14 @@
 
 ## Rules
 
-- Check if `config/resources.php` exists for the requested component types.
-- If config does not exist, create it before building any component.
-- Determine buttons from the component types table. If the combination isn't in the table, ask — never assume or infer.
-- If config exists, read it and implement from it exactly as written.
+- In `config/resources.php`, look for the requested resource and component
+  entries. Create missing entries from the request. Create the file if needed.
+- Use the component types table to determine buttons. Ask about an unlisted
+  combination only when a requested action needs a decision.
+- Build each component from its config entry.
 - Do not modify existing config without explicit instruction.
-- If existing config conflicts with the request, stop and surface it — do not resolve it yourself.
+- If existing config conflicts with the request, stop and surface it — do not
+  resolve it yourself.
 
 ## Workflow
 
@@ -16,18 +18,16 @@ User prompt
     ↓
 Identify component types (index, form, form-modal)
     ↓
-Does config exist?
+Does the requested resource and component entry exist?
     ├── yes → read it → implement exactly as written
     │             ↓
     │         conflicts with request? → stop and surface
     │
     └── no  → determine buttons from component types table
                     ↓
-                combination not in table? → ask before proceeding
+                resolve missing decisions that block requested work
                     ↓
-                columns/fields not specified? → ask: "specify or use sensible defaults?"
-                    ↓
-                create config (columns, fields, buttons)
+                create the config entry (columns, fields, buttons)
                     ↓
                 build components from config
 ```
@@ -39,7 +39,7 @@ Does config exist?
 - When `index` or `form` is requested, add routes to `routes/web.php`.
 
 ```php +code
-Route::prefix('resources')->name('resources')->group(function () {
+Route::prefix('admin/resources')->name('admin.resources')->group(function () {
     Route::livewire('/', 'admin::resource.index')->name('.index');
     Route::livewire('/create', 'admin::resource.form')->name('.create');
     Route::livewire('/{resource:id}/edit', 'admin::resource.form')->name('.edit');
@@ -47,6 +47,8 @@ Route::prefix('resources')->name('resources')->group(function () {
 ```
 
 ## Config shape
+
+Example for an index with a routed form.
 
 ```php +code
 'resource' => [
@@ -57,7 +59,8 @@ Route::prefix('resources')->name('resources')->group(function () {
         'columns' => ['column'],
         'buttons' => ['create', 'edit'],
         'searchableFields' => ['column'], // optional — only include when search is explicitly requested
-        'sortColumn' => 'column',
+        'sortColumn' => 'column', // optional default sort column
+        'sortDirection' => 'asc', // optional default sort direction
     ],
 
     'form' => [
@@ -91,7 +94,9 @@ Map config `buttons` values to Blade components:
 - `save` → `<x-gt-button type="submit" class="btn primary sm" text="SAVE" />`
 - `delete` → `<x-gt-resource-action action="delete" :id="$item->id" />`
 
-The `delete` token also requires a modal companion placed after pagination (or at the end of the component). The `WithFormActions` trait provides `selectedId`:
+For `delete`, use `WithFormActions` on the index to provide `selectedId` and
+the delete handler. Place the confirmation modal after pagination or at the
+end of the component.
 
 ```html +code-blade
 <x-gt-modal.delete wire:model="selectedId" :$selectedId />

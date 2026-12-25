@@ -170,17 +170,16 @@ writes in it too.
 
 ### `_project-context.md`
 
-Things we can't afford to forget. Ours to use — both of us.
+Keep only what would hurt to lose.
 
-- Important parked threads we genuinely need to come back to, and decisions
-  worth remembering.
-- Not every deferred point. The test is whether it would hurt to lose it, not
-  whether it came up.
+- Keep important parked threads with enough context to resume.
+- Keep consequential decisions whose intent would otherwise be lost and is
+  not already evident in code, configuration or documentation.
+- Exclude routine project facts, handoff summaries, duplicate facts and
+  narrative.
 - Never add or remove an entry without Nathan's yes.
-- Keep it under constant review. When an entry looks resolved or out of date,
-  prompt Nathan to remove or update it — don't wait to be asked.
-- Group entries under whatever headings fit — typically **Parked** and
-  **Decided**, but add others as they're needed.
+- When an entry looks resolved or out of date, prompt Nathan to remove or
+  update it. Don't wait to be asked.
 
 ### `_todo.md`
 

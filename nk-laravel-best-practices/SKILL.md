@@ -15,6 +15,17 @@ Naykel-specific patterns and rules for Laravel code. These extend the general
 `laravel-best-practices` skill — apply both, with this skill taking precedence
 where they conflict.
 
+## Build Only What Is Asked
+
+- Build only what the prompt asks for. Do not add rules, checks or features,
+  and do not take them from feature plans or other documents unless the prompt
+  names them.
+
+## Doc Blocks
+
+- Do not add doc blocks that only describe a method or repeat its types.
+  Larastan is not used.
+
 ## Rule Files
 
 Read the relevant rule file before responding — do not rely on summaries alone.

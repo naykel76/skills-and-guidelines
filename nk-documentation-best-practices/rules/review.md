@@ -1,5 +1,8 @@
 # Review Workflow
 
+Schema and design documents are the exception. Never add `(review)` to their
+headings.
+
 - Mark every new heading with `(review)` until its content is confirmed.
 - When you update a section carrying `(review)`, ask whether that section is
   complete.

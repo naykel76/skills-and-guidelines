@@ -8,6 +8,9 @@
 - When a schema, migration, model relationship, factory, or database constraint
   changes, update the project's schema/design document in the same task unless
   the user explicitly says not to.
+- After writing the schema document, reply only with where it was saved and
+  any blocker that stops the work. Do not list your choices or restate the
+  document.
 
 ## Standard column reference
 

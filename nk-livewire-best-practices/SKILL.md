@@ -21,6 +21,12 @@ existing entry, flag the conflict before changing the config.
 
 Ask only when a missing decision blocks requested work.
 
+## Livewire Config
+
+If `config/livewire.php` does not exist, publish it with
+`php artisan livewire:config`.
+<!-- Use the published config to set `class_namespace` and `view_path` to -->
+
 ## Rule Files
 
 - [Resource config](rules/resource-config.md) for config, routes and buttons.
